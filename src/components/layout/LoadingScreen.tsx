@@ -14,7 +14,7 @@ const LoadingScreen: React.FC<{ onComplete: () => void }> = ({ onComplete }) => 
         return () => clearTimeout(timer);
     }, [onComplete]);
 
-    const letters = "CORASE".split("");
+    const letters = "RITUAL".split("");
 
     return (
         <AnimatePresence>
@@ -22,33 +22,32 @@ const LoadingScreen: React.FC<{ onComplete: () => void }> = ({ onComplete }) => 
                 <motion.div
                     initial={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                    className="fixed inset-0 z-[999] bg-[#FF9F43] flex items-center justify-center"
+                    transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+                    className="fixed inset-0 z-[1000] bg-black flex flex-col items-center justify-center"
                 >
-                    <div className="flex space-x-2 md:space-x-4">
+                    <div className="flex">
                         {letters.map((letter, index) => (
                             <motion.span
                                 key={index}
-                                initial={{ opacity: 0, y: 100, filter: 'blur(20px)', scale: 0.8 }}
-                                animate={{ opacity: 1, y: 0, filter: 'blur(0px)', scale: 1 }}
+                                initial={{ opacity: 0, y: 10 }}
+                                animate={{ opacity: 1, y: 0 }}
                                 transition={{
-                                    duration: 1.2,
-                                    delay: index * 0.1,
-                                    ease: [0.16, 1, 0.3, 1]
+                                    duration: 0.8,
+                                    delay: index * 0.05,
+                                    ease: "circOut"
                                 }}
-                                className="text-5xl md:text-8xl font-bold font-syncopate tracking-[-0.05em] text-white brand-glow italic"
+                                className="text-6xl md:text-9xl font-black tracking-tighter text-white uppercase"
                             >
                                 {letter}
                             </motion.span>
                         ))}
                     </div>
                     
-                    {/* Liquid Sweep Effect */}
                     <motion.div 
-                        initial={{ x: '-100%' }}
-                        animate={{ x: '200%' }}
-                        transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
-                        className="absolute h-full w-20 bg-gradient-to-r from-transparent via-white/10 to-transparent skew-x-12 pointer-events-none"
+                        initial={{ scaleX: 0 }}
+                        animate={{ scaleX: 1 }}
+                        transition={{ duration: 1.5, ease: "easeInOut", delay: 0.5 }}
+                        className="h-px w-24 bg-white/20 mt-8 origin-center"
                     />
                 </motion.div>
             )}

@@ -7,10 +7,19 @@ import { ShoppingBag, Menu, X, Search, Heart, User } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { useWishlist } from '@/context/WishlistContext';
 import { cn } from '@/lib/utils';
-import Logo from './Logo';
 import { useRouter } from 'next/navigation';
 
-const Navbar: React.FC = () => {
+interface NavbarProps {
+    isStatic?: boolean;
+    className?: string;
+}
+const navLinks = [
+    { label: 'SHOP', href: '/shop' },
+    { label: 'ABOUT', href: '/about' },
+    { label: 'CONTACT', href: '/contact' },
+];
+
+const Navbar: React.FC<NavbarProps> = ({ isStatic = false, className }) => {
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -20,10 +29,11 @@ const Navbar: React.FC = () => {
     const router = useRouter();
 
     useEffect(() => {
+        if (isStatic) return;
         const handleScroll = () => setIsScrolled(window.scrollY > 20);
         window.addEventListener('scroll', handleScroll, { passive: true });
         return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
+    }, [isStatic]);
 
     const handleSearch = (e: React.FormEvent) => {
         e.preventDefault();
@@ -34,121 +44,77 @@ const Navbar: React.FC = () => {
         }
     };
 
-    const navLinks = [
-        { label: 'HOME', href: '/' },
-        { label: 'SHOP', href: '/shop' },
-        { label: 'COLLECTIONS', href: '/collections' },
-        { label: 'ABOUT', href: '/about' },
-    ];
 
     return (
         <>
             <nav className={cn(
-                "fixed top-0 left-0 right-0 z-[200] transition-all duration-500 ease-out px-5 py-5 lg:px-10 lg:py-6",
-                isScrolled
-                    ? "bg-[#FF9F43]/90 backdrop-blur-xl py-3 shadow-lg"
-                    : "bg-transparent"
+                "w-full z-[100] transition-all duration-500 ease-out px-6 py-6 lg:px-12 lg:py-8",
+                !isStatic && "fixed top-0 left-0 right-0",
+                isScrolled && !isStatic
+                    ? "bg-white/90 backdrop-blur-xl py-4 shadow-sm border-b border-black/5"
+                    : "bg-transparent",
+                className
             )}>
-                <div className="max-w-screen-2xl mx-auto flex items-center justify-between gap-4">
+                <div className="container mx-auto flex items-center justify-between gap-4">
 
-                    {/* Logo */}
-                    <Link href="/" className="group flex items-center space-x-3 flex-shrink-0">
-                        <motion.div
-                            initial={{ opacity: 0, x: -20 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            className="flex items-center space-x-3"
-                        >
-                            <Logo className="w-9 h-9 text-white group-hover:scale-110 transition-transform duration-500" />
-                            <span className="text-lg font-black font-syncopate tracking-tighter text-white leading-none">
-                                CORASE
-                            </span>
-                        </motion.div>
-                    </Link>
-
-                    {/* Desktop Nav */}
-                    <div className="hidden md:flex items-center gap-8 lg:gap-10">
-                        {navLinks.map((item, index) => (
+                    {/* Desktop Nav - Left Aligned */}
+                    <div className="hidden md:flex items-center gap-10">
+                        {navLinks.map((item) => (
                             <Link
                                 key={item.label}
                                 href={item.href}
-                                className="group relative"
+                                className="nav-link !text-black group relative"
                             >
-                                <motion.span
-                                    initial={{ opacity: 0, y: -10 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    transition={{ delay: index * 0.08 + 0.3 }}
-                                    className="text-[10px] font-bold font-syncopate tracking-[0.15em] text-white/60 group-hover:text-white transition-all duration-300 block uppercase"
-                                >
-                                    {item.label}
-                                </motion.span>
-                                <span className="absolute -bottom-1.5 left-0 w-0 h-[1.5px] bg-white transition-all duration-300 group-hover:w-full" />
+                                {item.label}
+                                <span className="absolute -bottom-1 left-0 w-0 h-px bg-black transition-all duration-300 group-hover:w-full" />
                             </Link>
                         ))}
                     </div>
 
-                    {/* Right Icons */}
-                    <div className="flex items-center gap-3 lg:gap-5">
+                    {/* Logo - Centered if needed, but here we can stick to the image pattern or add it small */}
+                    <Link href="/" className="md:absolute md:left-1/2 md:-translate-x-1/2">
+                        <span className="text-xl font-black tracking-tighter uppercase text-black">
+                            CORASE
+                        </span>
+                    </Link>
 
+                    {/* Right Icons */}
+                    <div className="flex items-center gap-6 text-black">
                         {/* Search */}
                         <button
                             onClick={() => setIsSearchOpen(true)}
-                            className="text-white/60 hover:text-white transition-colors cursor-pointer p-2 rounded-lg hover:bg-white/10"
+                            className="hover:scale-110 transition-transform cursor-pointer"
                             aria-label="Search"
                         >
                             <Search size={20} />
                         </button>
 
-                        {/* Wishlist */}
-                        <Link
-                            href="/account?tab=wishlist"
-                            className="relative text-white/60 hover:text-white transition-colors p-2 rounded-lg hover:bg-white/10"
-                            aria-label="Wishlist"
-                        >
-                            <Heart size={20} />
-                            {totalWishlist > 0 && (
-                                <motion.span
-                                    key={totalWishlist}
-                                    initial={{ scale: 0 }}
-                                    animate={{ scale: 1 }}
-                                    className="absolute -top-1 -right-1 bg-[#e6ff00] text-black text-[7px] font-black w-4 h-4 rounded-full flex items-center justify-center"
-                                >
-                                    {totalWishlist}
-                                </motion.span>
-                            )}
-                        </Link>
-
-                        {/* Cart */}
-                        <button
-                            onClick={() => setIsOpen(true)}
-                            className="group relative flex items-center gap-1.5 text-white/60 hover:text-white transition-all duration-300 cursor-pointer p-2 rounded-lg hover:bg-white/10"
-                            aria-label="Shopping bag"
-                        >
-                            <ShoppingBag size={20} className="group-hover:scale-110 transition-transform" />
-                            {totalItems > 0 && (
-                                <motion.span
-                                    key={totalItems}
-                                    initial={{ scale: 0 }}
-                                    animate={{ scale: 1 }}
-                                    className="absolute -top-1 -right-1 bg-white text-[#FF9F43] text-[7px] font-black w-4 h-4 rounded-full flex items-center justify-center"
-                                >
-                                    {totalItems}
-                                </motion.span>
-                            )}
-
-                        </button>
-
-                        {/* User */}
+                        {/* Account */}
                         <Link
                             href="/login"
-                            className="hidden lg:flex items-center p-2 rounded-lg text-white/60 hover:text-white hover:bg-white/10 transition-colors"
+                            className="hidden md:block hover:scale-110 transition-transform"
                             aria-label="Account"
                         >
                             <User size={20} />
                         </Link>
 
+                        {/* Cart */}
+                        <button
+                            onClick={() => setIsOpen(true)}
+                            className="relative hover:scale-110 transition-transform cursor-pointer"
+                            aria-label="Shopping bag"
+                        >
+                            <ShoppingBag size={20} />
+                            {totalItems > 0 && (
+                                <span className="absolute -top-2 -right-2 bg-black text-white text-[8px] font-black w-4 h-4 flex items-center justify-center rounded-none">
+                                    {totalItems}
+                                </span>
+                            )}
+                        </button>
+
                         {/* Mobile Menu Toggle */}
                         <button
-                            className="md:hidden text-white p-1"
+                            className="md:hidden"
                             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                         >
                             {isMobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
@@ -157,82 +123,78 @@ const Navbar: React.FC = () => {
                 </div>
             </nav>
 
-            {/* Search Overlay */}
+            {/* Search Overlay - RITUAL Styled */}
             <AnimatePresence>
                 {isSearchOpen && (
                     <motion.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
-                        className="fixed inset-0 z-[500] bg-black/80 backdrop-blur-md flex items-start justify-center pt-32 px-6"
+                        className="fixed inset-0 z-[500] bg-black/60 backdrop-blur-md flex items-start justify-center pt-32 px-6"
                         onClick={() => setIsSearchOpen(false)}
                     >
                         <motion.form
-                            initial={{ y: -30, opacity: 0 }}
+                            initial={{ y: -20, opacity: 0 }}
                             animate={{ y: 0, opacity: 1 }}
-                            exit={{ y: -30, opacity: 0 }}
-                            transition={{ type: 'spring', damping: 25 }}
+                            exit={{ y: -20, opacity: 0 }}
                             onSubmit={handleSearch}
                             onClick={(e) => e.stopPropagation()}
-                            className="w-full max-w-2xl"
+                            className="w-full max-w-2xl bg-white p-2"
                         >
-                            <div className="relative">
-                                <Search size={20} className="absolute left-5 top-1/2 -translate-y-1/2 text-white/40" />
+                            <div className="relative border border-black p-4">
+                                <Search size={20} className="absolute left-6 top-1/2 -translate-y-1/2 text-black" />
                                 <input
                                     autoFocus
                                     type="text"
                                     value={searchQuery}
                                     onChange={(e) => setSearchQuery(e.target.value)}
-                                    placeholder="Search tees, drops, styles..."
-                                    className="w-full bg-white/10 border border-white/20 text-white placeholder-white/30 rounded-2xl py-5 pl-14 pr-14 text-lg font-bold tracking-wide focus:outline-none focus:border-[#FF9F43] focus:bg-white/15 transition-all"
+                                    placeholder="SEARCH ARCHIVE..."
+                                    className="w-full bg-transparent text-black placeholder-black/30 pl-10 pr-10 text-xl font-black uppercase tracking-widest focus:outline-none"
                                 />
                                 <button
                                     type="button"
                                     onClick={() => setIsSearchOpen(false)}
-                                    className="absolute right-5 top-1/2 -translate-y-1/2 text-white/40 hover:text-white transition-colors"
+                                    className="absolute right-6 top-1/2 -translate-y-1/2 text-black/40 hover:text-black"
                                 >
                                     <X size={20} />
                                 </button>
                             </div>
-                            <p className="text-center text-white/30 text-xs font-bold tracking-widest uppercase mt-4">
-                                Press Enter to search
-                            </p>
                         </motion.form>
                     </motion.div>
                 )}
             </AnimatePresence>
 
-            {/* Mobile Menu */}
+            {/* Mobile Menu - RITUAL Styled (Terracotta) */}
             <AnimatePresence>
                 {isMobileMenuOpen && (
                     <motion.div
-                        initial={{ opacity: 0, y: -20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -20 }}
-                        className="fixed inset-0 bg-[#FF9F43] z-[190] flex flex-col items-center justify-center space-y-10"
+                        initial={{ x: '100%' }}
+                        animate={{ x: 0 }}
+                        exit={{ x: '100%' }}
+                        transition={{ type: 'tween', duration: 0.5, ease: 'circOut' }}
+                        className="fixed inset-0 bg-terracotta z-[1000] flex flex-col p-12"
                     >
                         <button
-                            className="absolute top-6 right-6 text-white"
+                            className="self-end text-black"
                             onClick={() => setIsMobileMenuOpen(false)}
                         >
-                            <X size={28} />
+                            <X size={32} />
                         </button>
-                        {navLinks.map((item) => (
-                            <Link
-                                key={item.label}
-                                href={item.href}
-                                onClick={() => setIsMobileMenuOpen(false)}
-                                className="text-4xl font-black font-syncopate tracking-tighter text-white hover:italic transition-all uppercase"
-                            >
-                                {item.label}
-                            </Link>
-                        ))}
-                        <div className="flex items-center space-x-8 pt-8 border-t border-white/20">
-                            <Link href="/login" onClick={() => setIsMobileMenuOpen(false)} className="text-white/70 text-sm font-bold uppercase tracking-widest">Sign In</Link>
-                            <Link href="/account?tab=wishlist" onClick={() => setIsMobileMenuOpen(false)} className="flex items-center space-x-2 text-white/70">
-                                <Heart size={18} />
-                                <span className="text-sm font-bold uppercase tracking-widest">Wishlist</span>
-                            </Link>
+                        <div className="flex flex-col mt-20 gap-10">
+                            {navLinks.map((item) => (
+                                <Link
+                                    key={item.label}
+                                    href={item.href}
+                                    onClick={() => setIsMobileMenuOpen(false)}
+                                    className="text-5xl font-black tracking-tighter text-black uppercase"
+                                >
+                                    {item.label}
+                                </Link>
+                            ))}
+                        </div>
+                        <div className="mt-auto flex flex-col gap-6 pt-12 border-t border-black/10">
+                            <Link href="/login" className="text-black text-xs font-black uppercase tracking-widest">Sign In</Link>
+                            <Link href="/account?tab=wishlist" className="text-black text-xs font-black uppercase tracking-widest">Wishlist ({totalWishlist})</Link>
                         </div>
                     </motion.div>
                 )}

@@ -20,7 +20,7 @@ const CartDrawer: React.FC = () => {
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         onClick={() => setIsOpen(false)}
-                        className="fixed inset-0 bg-black/40 backdrop-blur-md z-[1000]"
+                        className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[1000]"
                     />
 
                     {/* Drawer */}
@@ -28,18 +28,18 @@ const CartDrawer: React.FC = () => {
                         initial={{ x: '100%' }}
                         animate={{ x: 0 }}
                         exit={{ x: '100%' }}
-                        transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-                        className="fixed right-0 top-0 bottom-0 w-full max-w-md bg-[#FF9F43] z-[1001] shadow-2xl flex flex-col"
+                        transition={{ type: 'tween', duration: 0.5, ease: 'circOut' }}
+                        className="fixed right-0 top-0 bottom-0 w-full max-w-md bg-white z-[1001] shadow-2xl flex flex-col border-l border-black/10"
                     >
                         {/* Header */}
-                        <div className="p-8 border-b border-white/5 flex items-center justify-between">
+                        <div className="p-8 border-b border-black flex items-center justify-between">
                             <div className="flex items-center space-x-4">
-                                <ShoppingBag className="text-white" size={24} />
-                                <h2 className="text-xl font-bold font-syncopate tracking-tighter text-white uppercase italic brand-glow">
+                                <ShoppingBag className="text-black" size={24} />
+                                <h2 className="text-xl font-black tracking-widest text-black uppercase">
                                     YOUR BAG
                                 </h2>
                             </div>
-                            <button onClick={() => setIsOpen(false)} className="text-white/20 hover:text-white transition-colors">
+                            <button onClick={() => setIsOpen(false)} className="text-black/40 hover:text-black transition-colors">
                                 <X size={28} />
                             </button>
                         </div>
@@ -48,13 +48,13 @@ const CartDrawer: React.FC = () => {
                         <div className="flex-1 overflow-y-auto p-8 space-y-8 scrollbar-hide">
                             {cart.length === 0 ? (
                                 <div className="h-full flex flex-col items-center justify-center text-center opacity-30">
-                                    <ShoppingBag size={64} className="mb-4 text-white" />
-                                    <p className="font-bold font-syncopate tracking-widest text-[10px] text-white">BAG IS EMPTY</p>
+                                    <ShoppingBag size={64} className="mb-4 text-black" />
+                                    <p className="font-black tracking-[0.2em] text-[10px] text-black">BAG IS EMPTY</p>
                                 </div>
                             ) : (
                                 cart.map((item) => (
                                     <div key={`${item.id}-${item.selectedSize}`} className="flex space-x-6 group">
-                                        <div className="relative w-24 h-24 bg-white/5 rounded-2xl overflow-hidden flex-shrink-0">
+                                        <div className="relative w-24 h-32 bg-[#F5F5F5] overflow-hidden flex-shrink-0">
                                             <Image 
                                                 src={item.image} 
                                                 alt={item.name} 
@@ -65,25 +65,25 @@ const CartDrawer: React.FC = () => {
                                         </div>
                                         <div className="flex-1 flex flex-col justify-center">
                                             <div className="flex justify-between items-start mb-1">
-                                                <h3 className="text-xs font-bold font-syncopate text-white uppercase tracking-tight">{item.name}</h3>
+                                                <h3 className="text-xs font-black text-black uppercase tracking-tight leading-tight">{item.name}</h3>
                                                 <button 
                                                     onClick={() => removeFromCart(item.id, item.selectedSize)}
-                                                    className="text-white/20 hover:text-red-500 transition-colors"
+                                                    className="text-black/20 hover:text-primary transition-colors"
                                                 >
                                                     <X size={16} />
                                                 </button>
                                             </div>
-                                            <p className="text-[10px] font-bold text-white/40 mb-3 uppercase tracking-widest">SIZE: {item.selectedSize} — ${item.price}</p>
+                                            <p className="text-[10px] font-bold text-black/40 mb-3 uppercase tracking-widest leading-loose">SIZE: {item.selectedSize} — ${item.price.toFixed(2)}</p>
                                             <div className="flex items-center space-x-4">
-                                                <div className="flex items-center space-x-3 bg-white/5 px-3 py-1 rounded-full border border-white/5">
+                                                <div className="flex items-center border border-black/10">
                                                     <button 
                                                         onClick={() => updateQuantity(item.id, item.selectedSize, item.quantity - 1)}
-                                                        className="text-white/40 hover:text-white"
+                                                        className="h-8 w-8 flex items-center justify-center text-black/40 hover:text-black"
                                                     ><Minus size={10} /></button>
-                                                    <span className="text-[10px] font-black text-white w-4 text-center">{item.quantity}</span>
+                                                    <span className="text-[12px] font-black text-black w-8 text-center">{item.quantity}</span>
                                                     <button 
                                                         onClick={() => updateQuantity(item.id, item.selectedSize, item.quantity + 1)}
-                                                        className="text-white/40 hover:text-white"
+                                                        className="h-8 w-8 flex items-center justify-center text-black/40 hover:text-black"
                                                     ><Plus size={10} /></button>
                                                 </div>
                                             </div>
@@ -95,24 +95,24 @@ const CartDrawer: React.FC = () => {
 
                         {/* Footer */}
                         {cart.length > 0 && (
-                            <div className="p-8 bg-[#FF9F43] border-t border-white/5 space-y-6">
+                            <div className="p-8 bg-white border-t border-black space-y-6">
                                 <div className="space-y-2">
-                                    <div className="flex justify-between text-[10px] font-bold text-white/40 uppercase tracking-widest">
+                                    <div className="flex justify-between text-[10px] font-bold text-black/40 uppercase tracking-[0.2em]">
                                         <span>Subtotal</span>
-                                        <span>${totalPrice}</span>
+                                        <span>${totalPrice.toFixed(2)}</span>
                                     </div>
-                                    <div className="flex justify-between text-xs font-bold font-syncopate text-white uppercase italic">
+                                    <div className="flex justify-between text-lg font-black text-black uppercase tracking-tight">
                                         <span>Total</span>
-                                        <span>${totalPrice}</span>
+                                        <span>${totalPrice.toFixed(2)}</span>
                                     </div>
                                 </div>
                                 <a
                                     href="/checkout"
                                     onClick={() => setIsOpen(false)}
-                                    className="w-full bg-white text-[#FF9F43] py-5 rounded-full font-black tracking-[0.4em] text-[10px] hover:scale-[1.02] active:scale-95 transition-all shadow-[0_0_30px_rgba(255,255,255,0.2)] flex items-center justify-center space-x-2 group"
+                                    className="btn-ritual w-full flex items-center justify-center space-x-4"
                                 >
-                                    <span>PROCEED TO CHECKOUT</span>
-                                    <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+                                    <span>CHECKOUT</span>
+                                    <ArrowRight size={16} />
                                 </a>
                             </div>
                         )}

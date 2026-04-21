@@ -12,9 +12,11 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
     const pathname = usePathname();
     const isAdminRoute = NO_SHELL_ROUTES.some((r) => pathname.startsWith(r));
 
+    const isHome = pathname === "/";
+
     return (
         <>
-            {!isAdminRoute && <Navbar />}
+            {!isAdminRoute && !isHome && <Navbar />}
             {!isAdminRoute && <CartDrawer />}
             <main className="relative min-h-screen">{children}</main>
             {!isAdminRoute && <Footer />}

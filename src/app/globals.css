@@ -45,7 +45,6 @@
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
 
-  /* Set all radius to 0 as requested */
   --radius-sm: 0;
   --radius-md: 0;
   --radius-lg: 0;
@@ -53,6 +52,11 @@
   --radius-2xl: 0;
   --radius-3xl: 0;
   --radius-4xl: 0;
+
+  --font-size-huge: 15vw;
+  --font-size-giant: 20vw;
+
+  --animate-marquee: marquee 30s linear infinite;
 
   @keyframes marquee {
     from { transform: translateX(0); }
@@ -62,9 +66,7 @@
 
 :root {
   --background: oklch(1 0 0);
-  /* Pure White */
   --foreground: oklch(0% 0 0);
-  /* Onyx Black */
   --card: oklch(1 0 0);
   --card-foreground: oklch(0% 0 0);
   --popover: oklch(1 0 0);
@@ -102,45 +104,23 @@
   --sidebar-ring: oklch(0.55 0.16 25);
 }
 
-.dark {
-  --background: oklch(0% 0 0);
-  --foreground: oklch(1 0 0);
-  --card: oklch(0.1 0 0);
-  --card-foreground: oklch(1 0 0);
-  --primary: oklch(0.55 0.16 25);
-  --primary-foreground: oklch(1 0 0);
-  --border: oklch(1 0 0 / 10%);
-}
-
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
 
   body {
-    @apply bg-background text-foreground antialiased selection:bg-primary/20 selection:text-foreground;
-    font-variant-ligatures: no-common-ligatures;
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "ss01", "ss02", "cv01", "cv02";
   }
 
   h1, h2, h3, h4, h5 {
+    @apply uppercase tracking-tighter font-heading;
     font-family: var(--font-heading) !important;
-    @apply tracking-tight text-foreground uppercase font-black;
-  }
-
-  a {
-    @apply transition-colors duration-200 ease-in-out;
   }
 }
 
 @layer utilities {
-  .p-section {
-    @apply py-16 md:py-24 lg:py-32;
-  }
-
-  .m-section {
-    @apply my-16 md:my-24 lg:py-32;
-  }
-
   .scrollbar-hide::-webkit-scrollbar {
     display: none;
   }
@@ -166,7 +146,7 @@
   }
 
   h1 {
-    @apply text-[3.5rem] leading-[0.85] md:text-[6rem] lg:text-[9rem] tracking-tighter;
+    @apply text-7xl md:text-[length:var(--font-size-huge)] lg:text-[length:var(--font-size-giant)] font-black tracking-tighter leading-[0.8] font-heading uppercase;
   }
 
   h2 {
