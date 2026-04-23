@@ -109,7 +109,7 @@ const CartDrawer: React.FC = () => {
                                 <a
                                     href="/checkout"
                                     onClick={() => setIsOpen(false)}
-                                    className="btn-ritual w-full flex items-center justify-center space-x-4"
+                                    className="btn-corase w-full flex items-center justify-center space-x-4"
                                 >
                                     <span>CHECKOUT</span>
                                     <ArrowRight size={16} />

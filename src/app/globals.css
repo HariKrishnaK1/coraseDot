@@ -9,7 +9,7 @@
   --font-mono: var(--font-mono);
   --font-heading: var(--font-heading);
 
-  /* RITUAL brand tokens */
+  /* CORASE brand tokens */
   --color-terracotta: oklch(0.55 0.16 25);
   --color-terracotta-muted: oklch(0.65 0.1 25);
   --color-onyx: oklch(0% 0 0);
@@ -130,7 +130,7 @@
     scrollbar-width: none;
   }
 
-  .text-ritual-outline {
+  .text-corase-outline {
     -webkit-text-stroke: 1px currentColor;
     color: transparent;
   }
@@ -169,7 +169,7 @@
     @apply text-[10px] md:text-xs uppercase tracking-[0.3em] font-black text-foreground/90 hover:text-primary transition-all duration-300;
   }
 
-  .btn-ritual {
+  .btn-corase {
     @apply bg-black text-white px-10 py-5 text-xs font-black uppercase tracking-[0.2em] transition-all duration-300 hover:bg-primary inline-block text-center;
   }
 }

@@ -41,7 +41,7 @@ const BrandMarquee = () => {
                             key={i}
                             className="text-white text-4xl md:text-6xl font-black italic uppercase tracking-tighter"
                         >
-                            RITUAL
+                            CORASE
                         </span>
                     ))}
                 </motion.div>

@@ -32,7 +32,7 @@ const Hero = () => {
                         initial={{ opacity: 0, y: 100 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 1, ease: "circOut" }}
-                        className="text-black text-[15vw] select-none font-black block leading-none pb-4 tracking-tighter relative z-30"
+                        className="text-black text-[14vw] md:text-[15vw] select-none font-black block leading-none pb-4 tracking-tighter relative z-30"
                     >
                         CORASE
                     </motion.span>

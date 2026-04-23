@@ -13,11 +13,11 @@ const syne = Syne({
 });
 
 export const metadata: Metadata = {
-  title: "CORASE | RITUAL Streetwear",
+  title: "CORASE | CORASE Streetwear",
   description: "Limited-drop premium streetwear for the bold and the restless. Archive quality, cinematic design.",
-  keywords: ["streetwear", "premium tees", "limited drops", "CORASE", "RITUAL"],
+  keywords: ["streetwear", "premium tees", "limited drops", "CORASE"],
   openGraph: {
-    title: "CORASE | RITUAL Streetwear",
+    title: "CORASE | CORASE Streetwear",
     description: "Limited-drop premium streetwear for the bold and the restless.",
     type: "website",
   },

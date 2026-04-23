@@ -31,7 +31,7 @@ const REVIEWS = [
     {
         name: "ELIAS K.",
         role: "VERIFIED BUYER",
-        quote: "Shipping was incredibly fast. The packaging alone feels like a collector's item. RITUAL is the new standard.",
+        quote: "Shipping was incredibly fast. The packaging alone feels like a collector's item. CORASE is the new standard.",
         x: "15%",
         start: 0.45,
         end: 0.85
@@ -79,7 +79,7 @@ const CustomerReviews = () => {
                     </span>
                     <h2 className="text-6xl md:text-8xl font-black tracking-tighter uppercase leading-[0.85] max-w-4xl mx-auto">
                         OVER 500 <br />
-                        <span className="text-ritual-outline">HAPPY REVIEWS</span>
+                        <span className="text-corase-outline">HAPPY REVIEWS</span>
                     </h2>
                 </div>
 
@@ -126,22 +126,49 @@ const CustomerReviews = () => {
                 </div>
             </div>
 
-            {/* Mobile View - Standard Scroll */}
-            <div className="md:hidden relative z-30 bg-ash py-24 border-t border-black/5">
-                <div className="container px-6 flex flex-col gap-8">
-                     {REVIEWS.map((review, index) => (
-                        <div key={index} className="p-8 bg-white border border-black/5">
-                             <p className="text-sm italic leading-relaxed text-black/80 mb-8 font-serif">
+            {/* Mobile View - Horizontal Snap Carousel */}
+            <div className="md:hidden relative z-30 bg-ash py-24 border-t border-black/5 overflow-hidden">
+                <div className="px-6 mb-12">
+                    <span className="block text-[8px] font-black uppercase tracking-[0.5em] mb-3 text-black/40">
+                        VOICES FROM THE ARCHIVE
+                    </span>
+                    <h2 className="text-4xl font-black tracking-tighter uppercase leading-tight">
+                        OVER 500 <br />
+                        <span className="text-corase-outline">REVIEWS</span>
+                    </h2>
+                </div>
+
+                <div className="flex overflow-x-auto snap-x snap-mandatory scrollbar-hide px-6 gap-4">
+                    {REVIEWS.map((review, index) => (
+                        <div 
+                            key={index} 
+                            className="min-w-[85vw] snap-center p-10 bg-white border border-black/10 shadow-xl shadow-black/[0.02] flex flex-col"
+                        >
+                            <div className="mb-6 opacity-10">
+                                <svg width="20" height="16" viewBox="0 0 24 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M0 20V10H6C6 4 4 2 0 0V0C8 0 10 4 10 10V20H0ZM14 20V10H20C20 4 18 2 14 0V0C22 0 24 4 24 10V20H14Z" fill="black"/>
+                                </svg>
+                            </div>
+                            
+                            <p className="text-base italic leading-relaxed text-black/80 mb-10 font-serif">
                                 &quot;{review.quote}&quot;
                             </p>
-                            <div className="pt-6 border-t border-black/5">
+                            
+                            <div className="mt-auto pt-6 border-t border-black/5">
                                 <h4 className="text-[10px] font-black tracking-widest mb-1">{review.name}</h4>
-                                <span className="text-[9px] font-bold text-black/30 uppercase tracking-tighter">
+                                <span className="text-[8px] font-bold text-black/30 uppercase tracking-tighter">
                                     {review.role}
                                 </span>
                             </div>
                         </div>
                     ))}
+                </div>
+
+                <div className="px-6 mt-12 flex items-center justify-between">
+                    <span className="text-[9px] font-black opacity-30 uppercase tracking-[0.2em]">Swipe to explore</span>
+                    <button className="text-[9px] font-black uppercase tracking-tighter border-b border-black pb-1">
+                        VIEW ALL
+                    </button>
                 </div>
             </div>
         </section>

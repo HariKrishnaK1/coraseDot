@@ -48,10 +48,10 @@ const Navbar: React.FC<NavbarProps> = ({ isStatic = false, className }) => {
     return (
         <>
             <nav className={cn(
-                "w-full z-[100] transition-all duration-500 ease-out px-6 py-6 lg:px-12 lg:py-8",
+                "w-full z-[100] transition-all duration-500 ease-out px-4 py-4 md:px-6 md:py-6 lg:px-12 lg:py-8",
                 !isStatic && "fixed top-0 left-0 right-0",
                 isScrolled && !isStatic
-                    ? "bg-white/90 backdrop-blur-xl py-4 shadow-sm border-b border-black/5"
+                    ? "bg-white/95 backdrop-blur-xl py-3 md:py-4 shadow-sm border-b border-black/5"
                     : "bg-transparent",
                 className
             )}>

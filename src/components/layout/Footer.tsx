@@ -59,7 +59,7 @@ const Footer: React.FC = () => {
 
             {/* Massive Brand Name - Outside container but responsive scale */}
             <div className="w-full relative py-12 select-none pointer-events-none overflow-hidden">
-                <span className="block text-[18vw] md:text-[12vw] font-black tracking-tighter leading-none text-center uppercase">
+                <span className="block text-[14vw] md:text-[12vw] font-black tracking-tighter leading-none text-center uppercase">
                     CORASE
                 </span>
             </div>
@@ -67,7 +67,8 @@ const Footer: React.FC = () => {
             <div className="container mx-auto">
                 {/* Copyright */}
                 <div className="flex justify-between items-center text-[10px] font-medium opacity-50 uppercase tracking-widest">
-                    <span>© 2026 Corase, Powered by RITUAL Archive</span>
+                    <span>© 2026 Corase, Powered by CORASE Archive</span>
+                    <span>ESTABLISHED 2026</span>
                 </div>
             </div>
         </footer>

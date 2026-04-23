@@ -59,7 +59,7 @@ const ShopTopsCarousel = () => {
                                         <p className="text-black text-sm md:text-base leading-relaxed font-bold uppercase tracking-tight max-w-xs">
                                             {card.title}
                                         </p>
-                                        <Link href={card.href} className="btn-ritual w-fit">
+                                        <Link href={card.href} className="btn-corase w-fit">
                                             {card.buttonText}
                                         </Link>
                                     </motion.div>

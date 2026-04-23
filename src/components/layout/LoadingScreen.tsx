@@ -14,7 +14,7 @@ const LoadingScreen: React.FC<{ onComplete: () => void }> = ({ onComplete }) => 
         return () => clearTimeout(timer);
     }, [onComplete]);
 
-    const letters = "RITUAL".split("");
+    const letters = "CORASE".split("");
 
     return (
         <AnimatePresence>
